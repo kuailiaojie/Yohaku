@@ -17,10 +17,12 @@ object YohakuFonts {
 
     /** 非 Compose 渲染(Canvas 长图导出等)需要原始 Typeface 时使用,与应用内字体同源。 */
     fun serifTypeface(context: Context): Typeface =
-        context.resources.getFont(R.font.noto_serif_sc_medium)
+        runCatching { context.resources.getFont(R.font.noto_serif_sc_medium) }
+            .getOrDefault(Typeface.SERIF)
 
     fun monoTypeface(context: Context): Typeface =
-        context.resources.getFont(R.font.jetbrains_mono_regular)
+        runCatching { context.resources.getFont(R.font.jetbrains_mono_regular) }
+            .getOrDefault(Typeface.MONOSPACE)
 }
 
 /** 角色 + px 字阶。CJK 标题一律 Medium(500),禁合成粗体。 */
