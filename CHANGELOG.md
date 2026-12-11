@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- 迁入字体子集维护脚本 `tools/subset-font.py`，产物写入 `ui/src/main/res/font/`；源字体不入库。
+
 ## 0.1.0 — 2026-12-11
 
 - 从 `kuailiaojie/classtable` 3.14.1 抽取 Yohaku Compose 设计系统。

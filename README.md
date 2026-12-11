@@ -33,6 +33,8 @@
 
 预览位于 `ui/src/debug/java/.../preview/YohakuPreviews.kt`，用 Android Studio 打开 `ui` 模块即可查看浅色/深色组件画廊与品牌图形。
 
+字体子集：`ui/src/main/res/font/` 内的思源宋体已裁至 GB2312 常用字集。需要重新生成时，把全量 `noto_serif_sc_medium.ttf` 放到 `tools/fonts/`（不入库），安装 `fonttools` 与 `brotli` 后运行 `python tools/subset-font.py`。
+
 ## 在 Gradle 项目中使用
 
 本库按 **固定 Git 提交** 消费，主应用通过 submodule + Gradle composite build 保证本地与 CI 使用同一份源码（见 `classtable` 的 `AGENTS.md`）。
